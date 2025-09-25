@@ -1,13 +1,10 @@
 name: Ruby
 
-on:
-  push:
-  pull_request:
-  workflow_dispatch:
+on: push
 
 jobs:
   Lint:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     env:
       BUNDLE_GEMFILE: gemfiles/7.1.gemfile
     steps:
@@ -28,12 +25,12 @@ jobs:
       - name: Rubocop
         run: bundle exec rubocop --autocorrect
   Test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        ruby-version: [ '3.4', '3.3', '3.2', 'ruby-head' ]
-        gemfile: [ '8.0', '7.2', '7.1', 'edge' ]
+        ruby-version: ['3.4', '3.3', '3.2', 'ruby-head']
+        gemfile: ['8.0', '7.2', '7.1', 'edge']
     env:
       BUNDLE_GEMFILE: gemfiles/${{ matrix.gemfile }}.gemfile
     steps:
@@ -46,7 +43,7 @@ jobs:
       - name: Run tests
         run: bundle exec rake test
   Demo:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v3
       - name: Set up Ruby
